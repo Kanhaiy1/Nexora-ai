@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user data including XP and growth.",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string", "description": "Display name" },
+        "age": { "type": "integer" },
+        "gender": { "type": "string" },
+        "interests": { "type": "array", "items": { "type": "string" } },
+        "mindsetMode": { "type": "string", "enum": ["Explorer", "Builder", "Warrior"] },
+        "scenarioCount": { "type": "integer" },
+        "xp": { "type": "integer" },
+        "level": { "type": "integer" },
+        "strengths": { "type": "array", "items": { "type": "string" } },
+        "weaknesses": { "type": "array", "items": { "type": "string" } },
+        "planType": { "type": "string", "enum": ["free", "trial", "monthly", "3-month", "1-year"] },
+        "isVerified": { "type": "boolean" },
+        "strengthTags": { "type": "array", "items": { "type": "string" } },
+        "improvementTags": { "type": "array", "items": { "type": "string" } },
+        "dailyScenariosCount": { "type": "integer" },
+        "dailyChallengesCount": { "type": "integer" },
+        "lastActiveDate": { "type": "string", "format": "date" },
+        "streak": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "photoURL": { "type": "string" },
+        "handle": { "type": "string" },
+        "bio": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "stats": {
+          "type": "object",
+          "properties": {
+            "winRate": { "type": "number" },
+            "totalScenarios": { "type": "integer" },
+            "successfulScenarios": { "type": "integer" },
+            "growth": { "type": "number" }
+          }
+        },
+        "badges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "description": { "type": "string" },
+              "category": { "type": "string" },
+              "rarity": { "type": "string" },
+              "earnedDate": { "type": "string" },
+              "progress": { "type": "integer" },
+              "isLocked": { "type": "boolean" }
+            }
+          }
+        },
+        "privacy": {
+          "type": "object",
+          "properties": {
+            "visibility": { "type": "string", "enum": ["Public", "Friends", "Private"] },
+            "showStats": { "type": "boolean" },
+            "hideBalance": { "type": "boolean" },
+            "whoCanMessage": { "type": "string" }
+          }
+        },
+        "notifications": {
+          "type": "object",
+          "properties": {
+            "tradeAlerts": { "type": "boolean" },
+            "messages": { "type": "boolean" },
+            "appUpdates": { "type": "boolean" },
+            "marketSignals": { "type": "boolean" },
+            "customTiming": { "type": "string" },
+            "silentHours": { "type": "string" }
+          }
+        }
+      },
+      "required": ["username", "xp", "level"]
+    },
+    "Session": {
+      "title": "Learning Session",
+      "description": "A completed AI scenario session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "scenarioType": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "conversation": { "type": "array", "items": { "type": "object" } },
+        "xpGained": { "type": "integer" },
+        "feedback": { "type": "string" },
+        "strengthsIdentified": { "type": "array", "items": { "type": "string" } },
+        "weaknessesIdentified": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["userId", "date", "xpGained"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/sessions/{sessionId}": {
+      "schema": "Session",
+      "description": "AI learning sessions"
+    }
+  }
+}

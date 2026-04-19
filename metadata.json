@@ -1,0 +1,5 @@
+{
+  "name": "Nexora AI",
+  "description": "A professional AI-powered learning + trading + mindset + creator + community platform.",
+  "requestFramePermissions": ["microphone"]
+}
